@@ -1,5 +1,7 @@
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
@@ -29,6 +31,12 @@ public class Bank {
         return customers.get(customerId);
     }
 
+    public void displayCustomers(){
+        for(Customer customer: customers.values()){
+            System.out.println(customer);
+        }
+    }
+
     public void saveCustomers(){
         try{
 
@@ -46,5 +54,23 @@ public class Bank {
         }
     }
 
+    public void loadCustomers(){
+        try{
+            BufferedReader reader = new BufferedReader(new FileReader("data/CustomersData.csv"));
+
+            String line;
+            while((line = reader.readLine())!= null){
+                String[] parts = line.split(",");
+
+                int customerId = Integer.parseInt(parts[0]);
+                String customerName = parts[1];
+
+                customers.put(customerId, Customer.createCustomer(customerId, customerName));
+            }
+
+        }catch(IOException e){
+            System.out.println(e.getMessage());
+        }
+    }
     
 }
